@@ -14,7 +14,7 @@ export const registerSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: emailSchema,
   password: passwordSchema,
-});
+}).strict();
 
 export const loginSchema = z.object({
   email: emailSchema,
@@ -24,7 +24,7 @@ export const loginSchema = z.object({
     .refine((password) => Buffer.byteLength(password, 'utf8') <= 72, {
       message: 'Password must not exceed 72 UTF-8 bytes',
     }),
-});
+}).strict();
 
 export const validateBody = (schema) => (req, _res, next) => {
   const result = schema.safeParse(req.body);

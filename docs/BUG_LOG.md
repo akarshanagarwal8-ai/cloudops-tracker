@@ -2,6 +2,13 @@
 
 ## Addressed
 
+- **Unsupported authentication fields accepted — low severity, confirmed by the Task 2.7 integration suite.** Reproduction: `POST /api/v1/auth/register` with otherwise valid registration fields plus an unsupported `role` returned 201 because Zod's default object behavior stripped the extra key. Root cause: register/login schemas were not strict. Both schemas now reject unknown keys; regression test verifies the unsupported field returns HTTP 400. Verification: `npm test` passed twice and the coverage suite passed.
+- **Mongoose update-option deprecation warning — maintenance finding.** The real integration run reported `new: true` deprecated under installed Mongoose 9. Replaced both incident update options with `returnDocument: 'after'`; subsequent full runs passed without the warning.
+- **JWT expiry not required by verification — medium severity, confirmed by signed-token regression testing.** Reproduction: a valid HS256 signature with a valid subject but no `exp` was accepted by `jsonwebtoken.verify`. `verifyAccessToken` now requires integer `iat`/`exp`, a valid 24-hex subject, no future `iat`, and an expiry no more than 24 hours from issuance/current time. Signed missing/malformed expiry, missing/invalid subject, future issuance, and overlong expiry cases are rejected; issued-token HS256/24-hour behavior remains covered.
+- **Test database cleanup identity omitted port and unsafe mismatch teardown — medium test-safety finding.** Cleanup previously checked only database name/host; close could disconnect in `finally` after a target mismatch. The helper now verifies test name, loopback host, and exact port before any drop/disconnect. Isolated tests confirm mismatched name/host/port cleanup refuses and leaves the active DB and connection intact.
+- **Aggregation explain summary conflated cursor and pipeline counts — low reporting defect.** The previous summary treated cursor `nReturned` as final aggregation output and did not make the source clear. `queryPlanSummary.js` now separates cursor `executionStats`, physical winning plan, logical pipeline stages, and a separately executed final result count; unavailable final pipeline execution counters are explicitly null/unavailable. Parser fixtures cover nested cursor shape and rejected-plan exclusion; six plans were rerun.
+- **Index replacement rollout lacked a safe reconciliation procedure — operational gap, addressed.** Added `scripts/indexMigration.js`, which checks duplicate references, creates/verifies required replacement indexes first, then drops only exact recognized obsolete compound indexes. Populated isolated MongoDB tests verified data retention, preservation of unrelated indexes, replacement ordering, and duplicate-data abort. The operator subsequently ran it against Atlas: two recognized obsolete indexes were removed after replacement verification; the incident count remained 38 and the final index count was four. See `QUERY_PLAN_REPORT.md`.
+
 - **Deprecated rate limiter import:** changed to the supported named `rateLimit` import. Independent restart verification reported no deprecation warning; isolated enforcement returned HTTP 429.
 - **Unsafe lifecycle diagnostics:** startup and shutdown logs use allowlisted error names/codes and omit raw database messages, secrets, connection strings, and stacks.
 - **Unbounded graceful shutdown:** a 10-second deadline, repeated-signal guard, HTTP close before MongoDB disconnect, deadline force-close, and successful timer cleanup are implemented. SIGINT handler trigger was verified, but complete shutdown under active load remains unverified.
@@ -13,10 +20,12 @@ Backend restart, MongoDB connectivity, health 200, registration/login, rate limi
 
 ## Open limitations
 
-- Concurrent duplicate registration runtime testing remains pending.
+- Concurrent duplicate registration is covered by an isolated coordinated integration test; this does not prove production-scale concurrency behavior.
 - Complete graceful shutdown under active load remains unverified.
-- Database disconnection and health HTTP 503 behavior remain unverified.
+- Connected and disconnected health responses were verified against an isolated database.
 - The initial registration connection interruption resolved on retry; its root cause is unconfirmed.
-- Automated feature tests are scheduled for Phase 2 and have not been run.
+- The independent Activity 03 Task 2.8 review reported PASS WITH LIMITATIONS and zero confirmed defects at all severity levels. Database-level status-history tamper protection was not independently assessed.
+- Development dependency audit still reports 18 moderate Jest-chain advisories; no high or critical findings, and production dependencies have zero reported vulnerabilities.
+- Production-scale performance/concurrency and graceful shutdown under active load remain unverified. Authentication rate limiting is per-process; seed and index reconciliation operations are non-transactional. Code0 evaluator acceptance remains unconfirmed.
 
-The independent CodeZero extension review reported zero Critical, zero High, one Medium, and two Low findings. Review scope and workflow limitations are recorded in [CODE0_USAGE.md](CODE0_USAGE.md).
+The independent CodeZero extension review reported zero Critical, zero High, one Medium, and two Low findings. Review scope and workflow limitations are recorded in [CODE0_USAGE.md](CODE0_USAGE.md). The separately supplied Activity 04 review reported no confirmed application bugs and identified demo seed preflight/write race and potential partial-write risks.

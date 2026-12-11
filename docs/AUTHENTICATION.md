@@ -92,10 +92,14 @@ Success: HTTP 200.
 
 Missing, invalid, expired, or no-longer-existing user tokens return HTTP 401.
 
+## Rate limiting
+
+Registration and login use the configured in-process authentication rate limiter. Its default memory store is local to one Node.js process; counters are not shared across multiple instances and reset when an instance restarts. A multi-instance deployment should configure a shared rate-limit store and verify proxy/IP configuration before rollout.
+
 ## Token and CORS behavior
 
 Access tokens are signed and verified with HS256 using the validated `JWT_SECRET`, expire after 24 hours, and use the user ID as the `sub` claim. The application reloads the user for `/me`; token payloads contain no user credentials.
 
 CORS returns allow headers for the origin represented by configured `CLIENT_URL`. Requests without an `Origin` header continue normally without CORS headers, and an unknown origin is not reflected or allowed. CORS is a browser policy and does not authenticate or authorize a request.
 
-The explicit-origin CORS change is implemented but awaits independent runtime verification. See [TEST_REPORT.md](TEST_REPORT.md) for pending checks and previously reported foundation results.
+The explicit-origin CORS behavior has isolated Supertest coverage for allowed, unknown, and preflight origins. Deployment-origin behavior should still be confirmed in the target environment. See [TEST_REPORT.md](TEST_REPORT.md) for evidence and limitations.

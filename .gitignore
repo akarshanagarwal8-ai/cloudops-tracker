@@ -5,6 +5,8 @@ node_modules/
 dist/
 build/
 coverage/
+logs/
+**/logs/
 *.log
 .DS_Store
 Thumbs.db
