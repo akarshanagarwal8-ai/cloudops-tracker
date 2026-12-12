@@ -1,6 +1,6 @@
 # Code0-Assisted Development Experience
 
-Maintain six genuine development activities across the project. This record separates Code0 analysis from standalone Codex implementation and from subsequent independent verification. Activity notes reflect the evidence supplied and available in the repository; no prompts, screenshots, tool calls, or outcomes are invented.
+Six genuine development activities are planned. This record separates Code0 analysis from standalone Codex implementation and from subsequent independent verification. Activities 01-05 are documented; Activity 06 remains planned. Notes reflect supplied evidence and available records; no prompts, screenshots, tool calls, or outcomes are invented.
 
 ## Activity 01 - Backend architecture and authentication security review
 
@@ -29,7 +29,7 @@ Maintain six genuine development activities across the project. This record sepa
 
 ## Activity 03 and remaining planned activities
 
-Activities 05 and 06 remain planned, not completed. Activities 03 and 04 are documented below. No prompts, capabilities, suggestions, implementation, independent verification, or evidence are claimed for Activities 05-06.
+Activities 03-05 are documented below; Activity 06 remains planned. The subsequent activity entries separate Code0 review evidence from standalone Codex work and operator-confirmed verification.
 
 ### Activity 03 - Task 2.8 incident security review
 
@@ -68,17 +68,18 @@ Activities 05 and 06 remain planned, not completed. Activities 03 and 04 are doc
 | 04-E Coverage and query plans | Completed | Completion supplied by operator. Codex refreshed scoped coverage and query explain parser; raw cursor and final aggregate counts are now separate. |
 | 04-F Final regression and maintainability | Completed | Completion supplied by operator. Codex reran full tests, syntax, audit, safe Git metadata, and documentation checks; current results appear in `TEST_REPORT.md`. |
 
-Activities 05 and 06 retain their planned status and scope. Standalone Codex performed implementation; Code0 direct file-write attempts previously failed. No assessment score or evaluator acceptance is claimed.
-### Activity 05 - Planned
+Activity 05 is recorded complete as a Code0 review followed by separate standalone Codex corrective verification; Activity 06 remains planned. Code0 direct file-write attempts previously failed. No assessment score or evaluator acceptance is claimed.
+### Activity 05 - Frontend Review and Corrective Verification
 
-- **Objective:** To be defined for a later approved task.
-- **Prompt:** Not yet supplied; no prompt summary is claimed.
-- **Actual capabilities used:** None reported.
-- **Suggestions received:** None reported.
-- **Changes implemented:** None.
-- **Independent verification:** Not performed.
-- **Final outcome:** Planned, not completed.
-- **Evidence availability and limitations:** No activity evidence exists yet; screenshot availability is not assumed.
+- **Objective:** Independently review the Task 3.8 frontend and verify two potential concerns from the Code0 verdict: protected-route access during failed `/auth/me` session restoration, and browser storage denial during authentication.
+- **Prompt summary:** Code0 verdict was **PASS WITH LIMITATIONS**. No Critical or High defects were confirmed. The two potential findings required focused independent verification.
+- **Actual capabilities used:** Code0 used `search_code` and `get_graph`. Local source inspection was also used. Symbol references and call hierarchy were available but not used.
+- **Code0 review limits:** Code0 did not execute tests or perform live browser verification. No Code0 implementation is attributed to this activity.
+- **Independent source findings:** `AuthProvider` retains the cached user after a non-401 restoration failure while setting status to `unavailable`. `ProtectedRoute` handles that status by rendering the session-unavailable screen without its protected outlet, so cached user data does not grant authenticated access. Retry re-verifies identity. No route-guard fix was necessary. `sessionStore` catches storage access and write errors, keeps the session in memory, and clears it on logout without a localStorage fallback. The provider exposed persistence success, but the existing application had no visible warning for failed persistence.
+- **Standalone Codex changes:** Added a non-blocking protected-route status notice explaining that browser storage is unavailable and refreshing may end the in-memory session. Added regression coverage for network and 503 restore failures, denied sessionStorage access, failed sessionStorage writes, recovery on retry, login, logout, and absence of a localStorage fallback. Existing session-version and stale-response safeguards were preserved.
+- **Standalone Codex verification:** Frontend lint passed; the complete frontend test suite passed with **84 tests across 13 files**; the Vite production build passed with no large-chunk warning; `git diff --check` passed. These checks were performed by standalone Codex after the review, not by Code0.
+- **Final outcome:** The session-restoration concern was verified as already guarded; the storage-persistence notice was implemented as a confirmed UI gap. No backend changes, dependencies, database access, or secret access were involved.
+- **Evidence availability and limitations:** Code0 did not perform live browser verification. The operator later separately confirmed final browser, lifecycle, and responsive verification for Phase 3; no screenshots or browser logs were supplied or are claimed. Detailed Code0 transcript/screenshot availability is not claimed.
 
 ### Activity 06 - Planned
 
