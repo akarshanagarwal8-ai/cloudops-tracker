@@ -1,6 +1,6 @@
 # Code0-Assisted Development Experience
 
-Six genuine development activities are planned. This record separates Code0 analysis from standalone Codex implementation and from subsequent independent verification. Activities 01-05 are documented; Activity 06 remains planned. Notes reflect supplied evidence and available records; no prompts, screenshots, tool calls, or outcomes are invented.
+Six genuine development activities are recorded. This record separates Code0 analysis from standalone Codex implementation and from subsequent independent verification. Activities 01-06 are documented from supplied evidence and available records; missing prompts, screenshots, tool calls, and outcomes are not invented.
 
 ## Activity 01 - Backend architecture and authentication security review
 
@@ -29,7 +29,7 @@ Six genuine development activities are planned. This record separates Code0 anal
 
 ## Activity 03 and remaining planned activities
 
-Activities 03-05 are documented below; Activity 06 remains planned. The subsequent activity entries separate Code0 review evidence from standalone Codex work and operator-confirmed verification.
+Activities 03-06 are documented below. The activity entries separate Code0 review evidence from standalone Codex work and operator-confirmed verification.
 
 ### Activity 03 - Task 2.8 incident security review
 
@@ -68,7 +68,7 @@ Activities 03-05 are documented below; Activity 06 remains planned. The subseque
 | 04-E Coverage and query plans | Completed | Completion supplied by operator. Codex refreshed scoped coverage and query explain parser; raw cursor and final aggregate counts are now separate. |
 | 04-F Final regression and maintainability | Completed | Completion supplied by operator. Codex reran full tests, syntax, audit, safe Git metadata, and documentation checks; current results appear in `TEST_REPORT.md`. |
 
-Activity 05 is recorded complete as a Code0 review followed by separate standalone Codex corrective verification; Activity 06 remains planned. Code0 direct file-write attempts previously failed. No assessment score or evaluator acceptance is claimed.
+Activity 05 is recorded complete as a Code0 review followed by separate standalone Codex corrective verification. Activity 06 is recorded below, preserving its original Code0 FAIL verdict and distinguishing later corrective verification. Code0 direct file-write attempts previously failed. No assessment score or evaluator acceptance is claimed.
 ### Activity 05 - Frontend Review and Corrective Verification
 
 - **Objective:** Independently review the Task 3.8 frontend and verify two potential concerns from the Code0 verdict: protected-route access during failed `/auth/me` session restoration, and browser storage denial during authentication.
@@ -81,16 +81,20 @@ Activity 05 is recorded complete as a Code0 review followed by separate standalo
 - **Final outcome:** The session-restoration concern was verified as already guarded; the storage-persistence notice was implemented as a confirmed UI gap. No backend changes, dependencies, database access, or secret access were involved.
 - **Evidence availability and limitations:** Code0 did not perform live browser verification. The operator later separately confirmed final browser, lifecycle, and responsive verification for Phase 3; no screenshots or browser logs were supplied or are claimed. Detailed Code0 transcript/screenshot availability is not claimed.
 
-### Activity 06 - Planned
+### Activity 06 - Production Deployment Review and Corrective Verification
 
-- **Objective:** To be defined for a later approved task.
-- **Prompt:** Not yet supplied; no prompt summary is claimed.
-- **Actual capabilities used:** None reported.
-- **Suggestions received:** None reported.
-- **Changes implemented:** None.
-- **Independent verification:** Not performed.
-- **Final outcome:** Planned, not completed.
-- **Evidence availability and limitations:** No activity evidence exists yet; screenshot availability is not assumed.
+- **Objective:** Review the production frontend/backend integration after deployment, verify deployment routing and API configuration, and investigate reported production login and direct-route failures.
+- **Prompt summary:** The available handoff identifies initial production login connection failure and Vercel direct-route refresh 404 as concerns, and records the original Code0 verdict as **FAIL**. The original verbatim Code0 prompt/report is not available here, so no additional original-review finding text is claimed.
+- **Original review versus follow-up:** The original **FAIL** verdict remains unchanged. A subsequent independent Code0 follow-up audit returned **PASS WITH LIMITATIONS**. That follow-up outcome does not revise the original verdict.
+- **Actual follow-up capabilities used:** Code0 used local PowerShell source reads, `git status`, `git diff`, and `rg`. It reviewed five modified files and checked documentation attribution. It did not execute tests, builds, dependency audits, or live production checks.
+- **Operator-confirmed production observations:** Render's health endpoint reported healthy with MongoDB connected; Vercel frontend deployed; login initially failed with a connection error and succeeded after opening the backend health endpoint; incident create/edit/lifecycle/delete worked; direct-route refresh first returned 404, then passed after the SPA rewrite was deployed; temporary test data was deleted and demo counts restored. Codex did not personally execute these production browser checks and did not access production data.
+- **Independent source findings:** Axios receives an API root ending in `/api/v1`; auth/dashboard/incident paths are relative route fragments, so URLs compose once without a duplicated prefix. `client/vercel.json` has a catch-all rewrite to `/index.html`. Server CORS compares the request origin to `new URL(CLIENT_URL).origin`; deployed environment values were not inspected.
+- **Confirmed correction:** Render documents that free web services spin down after inactivity and may take about a minute to start ([Render Free instance limitations](https://render.com/docs/free)), exceeding the general 12-second request timeout. Standalone Codex scoped a bounded 75-second timeout to registration, login, and `/auth/me` only. Other calls retain 12 seconds. No automatic retries were introduced. Regression tests verify URL composition and that a failed login mutation is attempted only once.
+- **False positive / rejected concern:** Duplicate `/api/v1` composition is not present in the source configuration; the new `apiClient.test.js` regression test confirms auth, dashboard, and incident URLs include the prefix exactly once. No URL convention change was needed.
+- **Code0 follow-up audit findings:** Zero confirmed Critical, High, Medium, or Low defects within the reviewed scope. Code0 rejected API prefix duplication as a false positive; verified the scoped 75-second timeout for auth requests, unchanged shared 12-second timeout, and absence of automatic retries; verified the Vercel SPA rewrite and exact-origin CORS source; and verified attribution in the documentation. Code0 only inspected source and repository state; it did not execute the regression test or independently check deployed behavior.
+- **Standalone Codex verification:** Frontend lint passed. The full suite passed with **86 tests in 13 files**. The production build passed with no large-chunk warning. Production dependency audits for client and server each reported **0 vulnerabilities**. The initial sandboxed audit requests could not reach npm; registry-enabled reruns completed successfully. `git diff --check` outcome is recorded in the corrective task's final report, not attributed to Code0.
+- **Original Code0 result and follow-up outcome:** The historical Code0 verdict remains **FAIL**. The later Code0 follow-up audit returned **PASS WITH LIMITATIONS** and found zero confirmed defects in scope. Its source-level verification rejected the API-prefix concern and confirmed the timeout scope, rewrite, CORS source, and documentation attribution. Standalone Codex separately implemented the timeout correction and ran the tests/build/audits recorded above. The operator separately confirmed production behavior, including the rewrite retest. Neither later outcome changes the original Code0 verdict.
+- **Limitations:** Code0 execution details beyond the supplied FAIL verdict and concern scope were not available. Codex did not perform production browser tests, inspect deployed `VITE_API_BASE_URL` or `CLIENT_URL`, read secret environment files, connect to Atlas, or mutate production data. Successful production behavior is attributed only to the operator. No forced dependency upgrades, commit, or push were performed.
 
 ## Workflow and assessment limitations
 

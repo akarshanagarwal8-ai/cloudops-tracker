@@ -18,6 +18,27 @@ describe('API client foundation', () => {
       .toBe(12_000)
   })
 
+  it('joins the configured /api/v1 prefix to auth, dashboard, and incident paths once', () => {
+    const client = createApiClient({ baseURL: 'https://api.example.test/api/v1/' })
+    const paths = [
+      '/auth/login',
+      '/auth/register',
+      '/auth/me',
+      '/dashboard/stats',
+      '/incidents',
+      '/incidents/64a000000000000000000001/status',
+    ]
+
+    expect(paths.map((url) => client.getUri({ url }))).toEqual([
+      'https://api.example.test/api/v1/auth/login',
+      'https://api.example.test/api/v1/auth/register',
+      'https://api.example.test/api/v1/auth/me',
+      'https://api.example.test/api/v1/dashboard/stats',
+      'https://api.example.test/api/v1/incidents',
+      'https://api.example.test/api/v1/incidents/64a000000000000000000001/status',
+    ])
+  })
+
   it('normalizes backend, network, and client-configuration errors consistently', () => {
     const backendError = normalizeApiError({
       response: {

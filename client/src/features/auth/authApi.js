@@ -1,5 +1,9 @@
 import { ApiRequestError, apiClient } from '@/services/apiClient.js'
 
+// Render Free services may take about a minute to spin up after idle.
+// Bound only the first-step auth requests; other API calls keep the 12s default.
+const AUTH_REQUEST_TIMEOUT = 75_000
+
 function requireSuccessEnvelope(response, endpoint) {
   const body = response?.data
   if (body?.success !== true || !body?.data) {
@@ -42,17 +46,17 @@ function requireSession(data, endpoint) {
 }
 
 export async function registerAccount(values) {
-  const response = await apiClient.post('/auth/register', values)
+  const response = await apiClient.post('/auth/register', values, { timeout: AUTH_REQUEST_TIMEOUT })
   return requireSession(requireSuccessEnvelope(response, 'registration'), 'registration')
 }
 
 export async function loginAccount(values) {
-  const response = await apiClient.post('/auth/login', values)
+  const response = await apiClient.post('/auth/login', values, { timeout: AUTH_REQUEST_TIMEOUT })
   return requireSession(requireSuccessEnvelope(response, 'login'), 'login')
 }
 
 export async function getCurrentUser() {
-  const response = await apiClient.get('/auth/me', { requiresAuth: true })
+  const response = await apiClient.get('/auth/me', { requiresAuth: true, timeout: AUTH_REQUEST_TIMEOUT })
   const data = requireSuccessEnvelope(response, 'profile')
   return requireUser(data.user)
 }
