@@ -37,4 +37,4 @@ npm.cmd test
 npm.cmd run build
 ```
 
-The final automated suite passed 84 tests across 13 files. The production build had no large-chunk warning. The measured initial JavaScript entry decreased from 1,116.59 kB (339.36 kB gzip) to 494.55 kB (163.79 kB gzip); the deferred dashboard chart chunk is 443.07 kB (124.82 kB gzip). Total emitted JavaScript is 1,119,673 bytes, slightly above the unsplit baseline because code splitting adds chunk overhead. Measurement methods and limitations are in `../docs/TEST_REPORT.md`.
+The latest recorded frontend automated suite passed 86 tests across 13 files; an earlier Task 3.10 run passed 84 before the two focused Activity 06 regression tests were added. The production build had no large-chunk warning. The measured initial JavaScript entry decreased from 1,116.59 kB (339.36 kB gzip) to 494.55 kB (163.79 kB gzip); the deferred dashboard chart chunk is 443.07 kB (124.82 kB gzip). Total emitted JavaScript is 1,119,673 bytes, slightly above the unsplit baseline because code splitting adds chunk overhead. Measurement methods and limitations are in `../docs/TEST_REPORT.md`.

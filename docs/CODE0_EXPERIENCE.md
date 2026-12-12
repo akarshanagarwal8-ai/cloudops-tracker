@@ -1,6 +1,6 @@
 # Code0-Assisted Development Experience
 
-Six genuine development activities are recorded. This record separates Code0 analysis from standalone Codex implementation and from subsequent independent verification. Activities 01-06 are documented from supplied evidence and available records; missing prompts, screenshots, tool calls, and outcomes are not invented.
+Six genuine internal development activities are recorded here and grouped into five assessment-facing activities in the root `README.md`. This record separates Code0 analysis from standalone Codex implementation and subsequent independent verification. Activities 01-06 are documented from supplied evidence and available records; missing prompts, screenshots, tool calls, and outcomes are not invented.
 
 ## Activity 01 - Backend architecture and authentication security review
 
@@ -11,7 +11,7 @@ Six genuine development activities are recorded. This record separates Code0 ana
 - **Changes implemented:** Standalone Codex CLI changed to the named `rateLimit` import, added allowlisted lifecycle diagnostics, and added a bounded graceful shutdown.
 - **Independent verification:** The existing Phase 1 `TEST_REPORT.md` records local import/limiter and safe-diagnostic checks, independent restart without the deprecation warning, and a successful SIGINT handler trigger. It also records live health, authentication, and rate-limit smoke results.
 - **Final outcome:** The reported findings were addressed. Complete shutdown under active load remains unverified; other Phase 1 limitations remain documented in `TEST_REPORT.md`.
-- **Evidence availability and limitations:** Phase 1 report files are available in this repository. The original prompt and screenshot availability have not been independently confirmed. No assessment email transcript or screenshot is reproduced here.
+- **Evidence availability and limitations:** Phase 1 report files are available in this repository. A selected Activity 01 screenshot is integrated at `docs/screenshots/code0/code0/01-backend-security-review.webp`; the original prompt transcript and full screenshot set are not available here.
 
 ## Activity 02 - Incident domain architecture and database design
 
@@ -25,9 +25,9 @@ Six genuine development activities are recorded. This record separates Code0 ana
 - **Recommendations deferred:** Task 2.7 automated coverage, local explain plans, multi-severity priority ordering, and isolated ordinary-create collision testing are complete. Atlas index reconciliation and two representative live query plans were subsequently verified during Task 2.9; production-scale workload verification remains pending.
 - **Independent verification:** After the Code0 analysis activity, standalone isolated checks ran syntax validation and the model, validator, lifecycle, reference, index, CRUD-mock, query-schema, mocked query, dashboard aggregation, seed fixture, and in-memory HTTP cases listed in `TEST_REPORT.md`. Task 2.4 live checks were separately reported by a human (32/32); Task 2.5 live smoke checks were reported complete with 27 original checks ultimately passing. Task 2.6 seed checks used controlled model/account mocks and connection state 0; no persistence or real idempotency run was performed. A batch of 1,000 generated references had zero observed duplicates; this does not guarantee uniqueness. Task 2.2 live CRUD/security and Task 2.3 lifecycle/parallel smoke results were separately supplied by a human. The Task 2.3 five-request smoke test is not exhaustive concurrency proof.
 - **Final outcome:** The read-only architecture recommendations applicable to Tasks 2.1-2.6 were implemented within scope. Subsequent Task 2.7 tests/local plans and Task 2.9 Atlas index/query verification are complete; production-scale performance and final Git delivery remain limited/pending.
-- **Evidence availability and limitations:** The activity scope and capabilities are recorded from the supplied activity report. No files were modified, tests were executed, or live database connections made during the Code0 activity itself. Those actions occurred later as standalone implementation and verification. No Code0 screenshots or raw session export are included; their availability is unconfirmed.
+- **Evidence availability and limitations:** The activity scope and capabilities are recorded from the supplied activity report. No files were modified, tests were executed, or live database connections made during the Code0 activity itself. Those actions occurred later as standalone implementation and verification. A selected Activity 02 screenshot is integrated at `docs/screenshots/code0/code0/02-incident-domain-design.webp`; a raw session export is not included.
 
-## Activity 03 and remaining planned activities
+## Activity 03 and subsequent activities
 
 Activities 03-06 are documented below. The activity entries separate Code0 review evidence from standalone Codex work and operator-confirmed verification.
 
@@ -40,7 +40,7 @@ Activities 03-06 are documented below. The activity entries separate Code0 revie
 - **Changes implemented:** None required by this review. Previous implementation remains attributed to standalone Codex; this Code0 activity did not write files.
 - **Independent verification:** Code0 reviewed existing regression-test source but did not execute tests or access a database. Separate human-operated test and Atlas evidence is recorded in `TEST_REPORT.md` and `QUERY_PLAN_REPORT.md` and is not attributed to Code0.
 - **Final outcome:** Review completed with PASS WITH LIMITATIONS and no confirmed defects.
-- **Evidence availability and limitations:** The supplied review summary supports the verdict, capabilities, and limitations above. Original verbatim prompt and screenshot availability are not confirmed.
+- **Evidence availability and limitations:** The supplied review summary supports the verdict, capabilities, and limitations above. A selected Activity 03 screenshot is integrated at `docs/screenshots/code0/code0/03-incident-security-audit.webp`; the original verbatim prompt is not available.
 
 ### Activity 04 - Testing and repository review (eight checkpoints)
 
@@ -53,7 +53,7 @@ Activities 03-06 are documented below. The activity entries separate Code0 revie
 - **Rejected or constrained dispositions:** The claim that `setupFilesAfterEnv` executes after test modules was technically inaccurate; early bootstrap was added as defensive isolation, not as a fix for that alleged Jest ordering defect. The valid Open -> In Progress -> Resolved lifecycle remains intact. No transaction infrastructure was added. Task 2.7 did not access Atlas; the operator later performed the separately documented Task 2.9 reconciliation. No rejected-plan index is reported as a winner.
 - **Independent verification:** The operator supplied baseline PowerShell results: unit 4/4 suites, 26/26 tests in 4.424 s; integration 1/1, 22/22 in 9.825 s; coverage 5/5 suites, 48/48 in 13.458 s; zero failed/skipped. Those counts predate the final correction tests. Current Codex reruns and refreshed coverage are recorded in `TEST_REPORT.md`. Earlier supplied 29/29 syntax and diff checks are attributed to the original Code0 activity only when noted; final Codex checks are separate.
 - **Final outcome:** All eight checkpoints are recorded complete according to the operator-supplied status. Task 2.7 implementation and independent gates are complete. Code0 did not perform direct execution. The original assessment evaluator's acceptance of the workflow is unconfirmed.
-- **Evidence availability and limitations:** Detailed individual Code0 transcripts/screenshots and checkpoint-specific findings were not provided in this handoff; screenshot availability is not assumed. The 04-B graph/capability figures and seed risks are supplied evidence. Six isolated plans and two live Atlas plans are documented separately; neither establishes production-scale performance or arbitrary concurrency guarantees.
+- **Evidence availability and limitations:** Detailed individual Code0 transcripts and all checkpoint-specific findings were not provided in this handoff. Selected original screenshots are integrated for 04-C, 04-D1, 04-D3, 04-E, 04-F, and repository reviews; 04-A, 04-B, and 04-D2 do not have dedicated images in the available set. The 04-B graph/capability figures and seed risks are supplied evidence. Six isolated plans and two live Atlas plans are documented separately; neither establishes production-scale performance or arbitrary concurrency guarantees.
 
 #### Activity 04 checkpoint disposition
 
@@ -77,9 +77,9 @@ Activity 05 is recorded complete as a Code0 review followed by separate standalo
 - **Code0 review limits:** Code0 did not execute tests or perform live browser verification. No Code0 implementation is attributed to this activity.
 - **Independent source findings:** `AuthProvider` retains the cached user after a non-401 restoration failure while setting status to `unavailable`. `ProtectedRoute` handles that status by rendering the session-unavailable screen without its protected outlet, so cached user data does not grant authenticated access. Retry re-verifies identity. No route-guard fix was necessary. `sessionStore` catches storage access and write errors, keeps the session in memory, and clears it on logout without a localStorage fallback. The provider exposed persistence success, but the existing application had no visible warning for failed persistence.
 - **Standalone Codex changes:** Added a non-blocking protected-route status notice explaining that browser storage is unavailable and refreshing may end the in-memory session. Added regression coverage for network and 503 restore failures, denied sessionStorage access, failed sessionStorage writes, recovery on retry, login, logout, and absence of a localStorage fallback. Existing session-version and stale-response safeguards were preserved.
-- **Standalone Codex verification:** Frontend lint passed; the complete frontend test suite passed with **84 tests across 13 files**; the Vite production build passed with no large-chunk warning; `git diff --check` passed. These checks were performed by standalone Codex after the review, not by Code0.
+- **Standalone Codex verification:** At this corrective checkpoint, frontend lint passed; the suite passed with **84 tests across 13 files**; the Vite production build passed with no large-chunk warning; and `git diff --check` passed. The later Activity 06 verification passed **86 tests across 13 files**, with lint and build also passing. These checks were performed by standalone Codex, not by Code0.
 - **Final outcome:** The session-restoration concern was verified as already guarded; the storage-persistence notice was implemented as a confirmed UI gap. No backend changes, dependencies, database access, or secret access were involved.
-- **Evidence availability and limitations:** Code0 did not perform live browser verification. The operator later separately confirmed final browser, lifecycle, and responsive verification for Phase 3; no screenshots or browser logs were supplied or are claimed. Detailed Code0 transcript/screenshot availability is not claimed.
+- **Evidence availability and limitations:** Code0 did not perform live browser verification. The operator later separately confirmed final browser, lifecycle, and responsive verification for Phase 3. Application screenshots and this Activity 05 Code0 review screenshot are now integrated under `docs/screenshots/`; they do not constitute Code0 browser testing. Browser logs and a complete Code0 transcript are not included.
 
 ### Activity 06 - Production Deployment Review and Corrective Verification
 
@@ -95,6 +95,13 @@ Activity 05 is recorded complete as a Code0 review followed by separate standalo
 - **Standalone Codex verification:** Frontend lint passed. The full suite passed with **86 tests in 13 files**. The production build passed with no large-chunk warning. Production dependency audits for client and server each reported **0 vulnerabilities**. The initial sandboxed audit requests could not reach npm; registry-enabled reruns completed successfully. `git diff --check` outcome is recorded in the corrective task's final report, not attributed to Code0.
 - **Original Code0 result and follow-up outcome:** The historical Code0 verdict remains **FAIL**. The later Code0 follow-up audit returned **PASS WITH LIMITATIONS** and found zero confirmed defects in scope. Its source-level verification rejected the API-prefix concern and confirmed the timeout scope, rewrite, CORS source, and documentation attribution. Standalone Codex separately implemented the timeout correction and ran the tests/build/audits recorded above. The operator separately confirmed production behavior, including the rewrite retest. Neither later outcome changes the original Code0 verdict.
 - **Limitations:** Code0 execution details beyond the supplied FAIL verdict and concern scope were not available. Codex did not perform production browser tests, inspect deployed `VITE_API_BASE_URL` or `CLIENT_URL`, read secret environment files, connect to Atlas, or mutate production data. Successful production behavior is attributed only to the operator. No forced dependency upgrades, commit, or push were performed.
+
+### Final assessment compliance audit
+
+- **Result:** Code0 returned **PASS WITH LIMITATIONS**, with no confirmed mandatory technical blocker. The original Activity 06 **FAIL** and corrective follow-up **PASS WITH LIMITATIONS** remain separately recorded above.
+- **Scope and attribution:** The audit result is recorded as supplied. No additional Code0 tool use, test/build execution, live production verification, or evaluator acceptance is inferred. Five assessment-facing activities group, but do not replace, the six detailed internal records.
+- **Screenshot evidence:** Nine application screenshots and twelve original Code0 screenshots are integrated under `docs/screenshots/`. The prior screenshot privacy review and local README link check passed; screenshots are not represented as live checks run by Code0.
+- **Remaining limitation:** A PASS WITH LIMITATIONS audit result is not a guarantee of assessment acceptance. The demonstration video is recorded and uploaded. Final GitHub delivery is performed by committing/pushing this package; assessment submission remains pending.
 
 ## Workflow and assessment limitations
 

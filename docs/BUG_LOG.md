@@ -13,6 +13,12 @@
 - **Unsafe lifecycle diagnostics:** startup and shutdown logs use allowlisted error names/codes and omit raw database messages, secrets, connection strings, and stacks.
 - **Unbounded graceful shutdown:** a 10-second deadline, repeated-signal guard, HTTP close before MongoDB disconnect, deadline force-close, and successful timer cleanup are implemented. SIGINT handler trigger was verified, but complete shutdown under active load remains unverified.
 - **Unknown-origin CORS:** independent testing confirmed no `Access-Control-Allow-Origin` header for an unauthorized origin.
+- **Production direct-route refresh returned 404 — corrected.** The client Vercel SPA rewrite sends application paths to `/index.html`; the operator reports that the deployed rewrite passed direct-route refresh retesting.
+- **First authentication request could time out during a free-tier cold start — mitigated with a bounded timeout.** The shared Axios timeout remains 12 seconds; registration, login, and `/auth/me` use 75 seconds. No automatic mutation retries were added. Standalone Codex added regression coverage; production cold-start duration is not independently measured here.
+
+## Reviewed and not confirmed as defects
+
+- **Duplicate `/api/v1` prefix:** The Activity 06 follow-up verified the configured API root and route fragments compose the prefix once. URL composition regression tests passed; no endpoint convention change was needed.
 
 ## Phase 1 independent verification
 
@@ -26,7 +32,7 @@ Backend restart, MongoDB connectivity, health 200, registration/login, rate limi
 - The initial registration connection interruption resolved on retry; its root cause is unconfirmed.
 - The independent Activity 03 Task 2.8 review reported PASS WITH LIMITATIONS and zero confirmed defects at all severity levels. Database-level status-history tamper protection was not independently assessed.
 - Development dependency audit still reports 18 moderate Jest-chain advisories; no high or critical findings, and production dependencies have zero reported vulnerabilities.
-- Production-scale performance/concurrency and graceful shutdown under active load remain unverified. Authentication rate limiting is per-process; seed and index reconciliation operations are non-transactional. Code0 evaluator acceptance remains unconfirmed.
+- Production-scale performance/concurrency and graceful shutdown under active load remain unverified. Authentication rate limiting is per-process; seed and index reconciliation operations are non-transactional. The final Code0 assessment compliance audit returned PASS WITH LIMITATIONS with no confirmed mandatory technical blocker; formal evaluator acceptance remains unconfirmed.
 
 The independent CodeZero extension review reported zero Critical, zero High, one Medium, and two Low findings. Review scope and workflow limitations are recorded in [CODE0_USAGE.md](CODE0_USAGE.md). The separately supplied Activity 04 review reported no confirmed application bugs and identified demo seed preflight/write race and potential partial-write risks.
 
